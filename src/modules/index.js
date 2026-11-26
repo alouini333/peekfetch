@@ -12,7 +12,7 @@ export const LAYOUT_MODULES = new Set(['separator', 'break', 'colors']);
 export const DEFAULT_MODULES = [
   'title', 'separator',
   'os', 'host', 'kernel', 'uptime', 'packages', 'shell', 'resolution', 'de', 'wm', 'theme', 'icons',
-  'terminal', 'font', 'cpu', 'gpu', 'memory', 'swap', 'disk', 'battery', 'locale',
+  'terminal', 'font', 'gpu', 'cpu', 'memory', 'swap', 'disk', 'battery', 'locale',
   'break', 'colors',
 ];
 

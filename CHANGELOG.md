@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- GPU is now listed before CPU in the default module order.
+
 ## 0.1.0
 
 First release.

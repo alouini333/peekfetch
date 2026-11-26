@@ -19,8 +19,8 @@ neofetch's wrong readings along the way.
  kMMMMMMMMMMMMMMMMMMMMMMMMWd.    Theme: Multicolor (Light)
  .XMMMMMMMMMMMMMMMMMMMMMMMMMMk   Terminal: Apple Terminal 455.1
   .XMMMMMMMMMMMMMMMMMMMMMMMMK.   Terminal Font: SFMonoTerminal-Regular 12
-    kMMMMMMMMMMMMMMMMMMMMMMd     CPU: Apple M2 (8) [4P + 4E]
-     ;KMMMMMMMWXXWMMMMMMMk.      GPU: Apple M2 (10 cores)
+    kMMMMMMMMMMMMMMMMMMMMMMd     GPU: Apple M2 (10 cores)
+     ;KMMMMMMMWXXWMMMMMMMk.      CPU: Apple M2 (8) [4P + 4E]
        .cooc,.    .,coo:.        Memory: 19.67 GiB / 24.00 GiB (82%)
                                  Swap: 1.02 GiB / 2.00 GiB (51%)
                                  Disk (/): 372.08 GiB / 460.43 GiB (81%)
@@ -107,7 +107,7 @@ Comments and trailing commas are fine.
 ```jsonc
 {
   "modules": ["title", "separator", "os", "host", "kernel", "uptime", "packages", "shell",
-              "terminal", "cpu", "gpu", "memory", "disk", "break", "colors"],
+              "terminal", "gpu", "cpu", "memory", "disk", "break", "colors"],
   "logo": "auto",            // or "arch", "ubuntu_small", "/path/to/art.txt", "none"
   "smallLogo": false,
   "logoColors": null,        // e.g. [4, 6]. 0-255, "fg", or "#rrggbb"
