@@ -1,0 +1,58 @@
+name: Release
+
+# Push a tag like v0.2.0 (matching package.json) to publish.
+#
+# Secrets (optional; each step is skipped when its secret is missing):
+#   NPM_TOKEN           npm automation token with publish rights for `peekfetch`
+#   HOMEBREW_TAP_TOKEN  GitHub token with contents:write on alouini333/homebrew-tap
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write # npm provenance
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Tag must match package.json
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+
+      - run: npm test
+
+      - name: GitHub release
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Publish to npm
+        if: env.NPM_TOKEN != ''
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Update Homebrew tap
+        if: env.TAP_TOKEN != ''
+        run: |
+          node scripts/update-formula.mjs "$GITHUB_REF_NAME" > peekfetch.rb
+          git clone "https://x-access-token:${TAP_TOKEN}@github.com/alouini333/homebrew-tap.git" tap
+          mkdir -p tap/Formula
+          cp peekfetch.rb tap/Formula/peekfetch.rb
+          cd tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/peekfetch.rb
+          git commit -m "peekfetch ${GITHUB_REF_NAME#v}"
+          git push

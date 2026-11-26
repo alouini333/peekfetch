@@ -1,0 +1,46 @@
+{
+  "name": "peekfetch",
+  "version": "0.1.0",
+  "description": "A fast, dependency-free neofetch alternative: system info next to your distro's logo",
+  "type": "module",
+  "bin": {
+    "peekfetch": "bin/peekfetch.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=18.15"
+  },
+  "scripts": {
+    "start": "node bin/peekfetch.js",
+    "test": "node --test",
+    "logos": "node scripts/extract-neofetch-logos.mjs"
+  },
+  "keywords": [
+    "neofetch",
+    "fetch",
+    "sysinfo",
+    "system-information",
+    "cli",
+    "terminal",
+    "ascii-art",
+    "screenfetch",
+    "fastfetch"
+  ],
+  "author": "Amine Alouini",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alouini333/peekfetch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alouini333/peekfetch/issues"
+  },
+  "homepage": "https://github.com/alouini333/peekfetch#readme"
+}
