@@ -2,23 +2,24 @@ name: Release
 
 # Push a tag like v0.2.0 (matching package.json) to publish.
 #
-# Secrets (optional; each step is skipped when its secret is missing):
-#   NPM_TOKEN           npm automation token with publish rights for `peekfetch`
-#   HOMEBREW_TAP_TOKEN  GitHub token with contents:write on alouini333/homebrew-tap
+# npm: trusted publishing (OIDC). No token is stored; npm trusts this workflow file in
+# this repository (`npm trust list peekfetch`). Provenance is attached automatically.
+#
+# Homebrew: needs the HOMEBREW_TAP_TOKEN secret (a GitHub token with contents:write on
+# alouini333/homebrew-tap). The step is skipped when it is missing.
 
 on:
   push:
     tags: ['v*']
 
 permissions:
-  contents: write
-  id-token: write # npm provenance
+  contents: write # GitHub release
+  id-token: write # npm trusted publishing
 
 jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -27,21 +28,21 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
 
+      # Trusted publishing needs npm >= 11.5.1; Node 22 bundles npm 10.
+      - run: npm install -g npm@^11.5.1
+
       - name: Tag must match package.json
         run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
 
       - run: npm test
 
+      - name: Publish to npm
+        run: npm publish --access public
+
       - name: GitHub release
         run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
-
-      - name: Publish to npm
-        if: env.NPM_TOKEN != ''
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Update Homebrew tap
         if: env.TAP_TOKEN != ''
