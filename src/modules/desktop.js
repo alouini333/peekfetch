@@ -118,7 +118,8 @@ async function detectResolution(ctx) {
     const gpus = (await ctx.windowsInfo())?.gpu ?? [];
     return gpus
       .filter((g) => g.CurrentHorizontalResolution)
-      .map((g) => `${g.CurrentHorizontalResolution}x${g.CurrentVerticalResolution}${g.CurrentRefreshRate ? ` @ ${g.CurrentRefreshRate}Hz` : ''}`);
+      // A refresh rate of 0 or 1 means "hardware default" (common in VMs), not 1 Hz.
+      .map((g) => `${g.CurrentHorizontalResolution}x${g.CurrentVerticalResolution}${g.CurrentRefreshRate > 1 ? ` @ ${g.CurrentRefreshRate}Hz` : ''}`);
   }
   if (ctx.env.DISPLAY && (await which('xrandr'))) {
     const modes = parseXrandr(await run('xrandr', ['--current'], { timeout: 1500 }));
